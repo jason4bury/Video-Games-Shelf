@@ -1,0 +1,21 @@
+{
+  "AppName": "Video Games Shelf",
+  "EntryScript": "src\\Video-Games-Shelf.ps1",
+  "Icon": "assets\\Video-Games-Shelf.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for cataloguing the video games you own across your consoles, with covers, a wish list and a read-only web page of your shelf",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Video-Games-Shelf.ps1": "src\\Video-Games-Shelf.ps1",
+      "New-VideoGamesShelfShortcut.ps1": "src\\New-VideoGamesShelfShortcut.ps1",
+      "Video Games Shelf.cmd": "release\\Video Games Shelf.cmd",
+      "assets\\Video-Games-Shelf.ico": "assets\\Video-Games-Shelf.ico",
+      "assets\\Video-Games-Shelf.png": "assets\\Video-Games-Shelf.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-VideoGamesShelfShortcut.ps1"
+  }
+}

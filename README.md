@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/Video-Games-Shelf.png" alt="Video Games Shelf icon" width="128">
 </p>
 
@@ -21,7 +21,7 @@ Video Games Shelf is a PowerShell/WPF app for Windows. It shows the games you ow
 - **Lent to**: note who borrowed a game and when; the tile says **Lent to Sam** until you click **Got it back**.
 - **The status bar** says how many games on how many consoles, how many on the wish list and how much you've spent.
 - **Export and import CSV**: the whole shelf, the wish list or just the tab you're on. Import matches the columns by name (it understands lots of other names for them), shows what it will do first and skips games already on the shelf.
-- **A web page of your shelf**: click **Web page** and other devices on your home network can open your shelf in their web browser at an address like `http://192.168.1.20:8190`. Console tabs, search, covers, tap a game for its details, and the wish list; it follows the device's light or dark look, keeps itself up to date while the app is open and works on phones, tablets and TVs. It is read-only and only answers devices on your home network. Prices stay off it unless you tick **Show prices on the web page**. If other devices can't open it, the app says why in plain words (a network set to Public, or a firewall) and can let it through the Windows firewall with one click.
+- **A web page of your shelf**: click **Web page** and other devices on your home network can open your shelf in their web browser at an address like `http://192.168.1.20:8190`. Console tabs, search, covers, tap a game for its details, and the wish list; it follows the device's light or dark look, keeps itself up to date while the app is open and works on phones, tablets and TVs. It is read-only and only answers devices on your home network. Prices stay off it unless you tick **Show prices on the web page**. It shows only this PC's real home-network address (not the ones VirtualBox, VMware, Hyper-V or WSL add), tells you when a phone, tablet or TV has opened the page, gives plain-words hints if one can't, and can let it through the Windows firewall with one click.
 - **Save as web page...** saves the same page as one file, with the covers inside it, to keep or send to someone.
 - **Safe with your data**: it saves as you go, keeps a backup of the five most recent starts, and moves a damaged file aside instead of losing it.
 - **Light, dark or the same as Windows**, slim scroll bars, keyboard keys (Ctrl+N adds a game, Ctrl+F finds one, Delete, F1 for Help), Help and About. It remembers the window's size and place, the tab, the sort and the filters.

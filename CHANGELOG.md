@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
@@ -19,7 +19,7 @@ First release.
 - Lent to: who has a game and since when, shown on its tile, and Got it back.
 - Status bar with games, consoles, the wish list and total spent.
 - CSV export (whole shelf, one console's tab or the wish list) and import with column matching, a preview and duplicates skipped.
-- Web page: a read-only page of the shelf for phones, tablets and TVs on the home network (console tabs, search, covers, details, wish list; light or dark to match the device; prices only if ticked). Web page button turns it on and off and shows the address with Copy and Open; port and "on at start" in Settings; plain-words help when a Public network or a firewall keeps devices out, and a button to let it through the Windows firewall.
+- Web page: a read-only page of the shelf for phones, tablets and TVs on the home network (console tabs, search, covers, details, wish list; light or dark to match the device; prices only if ticked). Web page button turns it on and off and shows the address with Copy and Open; port and "on at start" in Settings; shows only real home-network addresses (not VirtualBox, VMware, Hyper-V or WSL ones), says whether the last visit was this PC or another device, gives plain-words hints if a device can't open the page, and has a button to let it through the Windows firewall.
 - Save as web page...: the same page as one file with the covers inside.
 - Saves as you go, backups of the last five starts, and a damaged shelf file moved aside instead of lost.
 - Coin gold look, light, dark or the same as Windows, slim scroll bars, keyboard keys, Help and About; the window's size and place, tab, sort and filters are remembered.

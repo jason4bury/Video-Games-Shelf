@@ -865,7 +865,7 @@ THE WEB PAGE
 Web page (at the top) turns on a page of your shelf that any phone, tablet, computer or smart TV on your home network can open in its web browser, at the address it shows (such as http://192.168.1.20:8190). Copy copies the address and Open opens it on this PC. The page has the same console tabs, a search box and the covers; tap a game to see its details. It can only be read: nothing can be changed from it. It only answers devices on your home network, and it keeps itself up to date while the app is open. Prices and the total spent aren't shown unless you tick Show prices on the web page in Settings. The page uses the device's own light or dark look. It's on only while the app is open; tick Turn on the web page when the app starts (in Settings or the Web page window) to have it on every time.
 
 IF OTHER DEVICES CAN'T OPEN THE PAGE
-First check the device is on the same Wi-Fi or network as this PC, and that you typed the whole address, including the :8190 at the end. Then it's usually the firewall. The first time the page is turned on, Windows may ask whether to let PowerShell use the network: tick Private networks and click Allow. If Windows' own firewall is in charge, the Web page window can add a rule for the port (Windows asks for permission once). If another security program runs the firewall instead (ESET, Norton, Bitdefender, Kaspersky and others), the Windows rule does nothing: add a rule in that program that allows incoming TCP on the web page's port, ideally only from your local network. In ESET: press F5 for Advanced setup, then Network access protection > Firewall > Rules > Edit > Add. The Web page window says which firewall this PC uses. Windows also keeps other devices out when the network is set to Public: set your home network to Private in Settings > Network & internet.
+First check the device is on the same Wi-Fi or network as this PC, and that you typed the whole address, including the :8190 at the end. Then it's usually the firewall. The first time the page is turned on, Windows may ask whether to let PowerShell use the network: tick Private networks and click Allow. If Windows' own firewall is in charge, the Web page window can add a rule for the port (Windows asks for permission once). If another security program runs the firewall instead (ESET, Norton, Bitdefender, Kaspersky and others), the Windows rule does nothing: add a rule in that program that allows incoming TCP on the web page's port, ideally only from your local network. In ESET: press F5 for Advanced setup, then Network access protection > Firewall > Rules > Edit > Add. The Web page window says which firewall this PC uses. When Windows' own firewall is in charge, it also keeps other devices out while the network is set to Public: set your home network to Private in Settings > Network & internet. A Public network often works anyway (it depends on the firewall), so the Web page window only gives this as a hint, and once a phone, tablet or TV has opened the page it says so. Visits from this PC itself (Open, or a browser here) are shown as this PC.
 
 SAVE AS WEB PAGE
 Save as web page writes your whole shelf, with its covers, into one .html file. Open it in any web browser, copy it to a phone or USB stick, or email it: it works without the app and without the internet. It's a snapshot: save it again after you change things. Prices are left out unless Show prices on the web page is ticked.
@@ -1876,6 +1876,8 @@ function Get-LanAddress {
     $list = New-Object System.Collections.ArrayList
     foreach ($nic in [Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
         if ($nic.OperationalStatus -ne 'Up' -or $nic.NetworkInterfaceType -in 'Loopback', 'Tunnel') { continue }
+        # Virtual adapters (VirtualBox, VMware, Hyper-V, WSL, Docker and the like) only reach this PC, never a phone or TV.
+        if (($nic.Name + ' ' + $nic.Description) -match $script:VirtualNic) { continue }
         $p = $nic.GetIPProperties()
         $gw = @($p.GatewayAddresses | Where-Object { $_.Address.AddressFamily -eq 'InterNetwork' -and $_.Address.ToString() -ne '0.0.0.0' }).Count -gt 0
         foreach ($u in $p.UnicastAddresses) {
@@ -1884,7 +1886,36 @@ function Get-LanAddress {
             [void]$list.Add([pscustomobject]@{ Address = $u.Address.ToString(); Name = $nic.Name; Gateway = $gw })
         }
     }
-    return @($list | Sort-Object @{ Expression = { -not $_.Gateway } }, Name)
+    # When some have a router (gateway), those are the home network: the rest are virtual or direct links.
+    if (@($list | Where-Object { $_.Gateway }).Count) { $list = @($list | Where-Object { $_.Gateway }) }
+    return @($list | Sort-Object Name)
+}
+$script:VirtualNic = 'VirtualBox|VMware|Hyper-V|vEthernet|WSL|Docker|Host-Only|Virtual Adapter|Virtual Ethernet|TAP-|Npcap|Loopback|Bluetooth'
+
+function Get-OwnAddress {
+    <# Every address this PC has (virtual adapters too), so visits from this PC can be told apart from a phone or TV. #>
+    $own = @('127.0.0.1', '::1')
+    try {
+        foreach ($nic in [Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
+            foreach ($u in $nic.GetIPProperties().UnicastAddresses) { $own += $u.Address.ToString() }
+        }
+    } catch { Write-AppLog "Couldn't list this PC's addresses: $($_.Exception.Message)" }
+    return $own
+}
+
+function Test-ThisPcAddress([string]$Ip) {
+    if (-not $Ip) { return $false }
+    $a = $Ip -replace '^::ffff:', ''
+    return ($a -match '^127\.' -or $a -eq '::1' -or (Get-OwnAddress) -contains $a)
+}
+
+function Set-ClipboardText([string]$Text) {
+    <# The clipboard is sometimes busy (another program has it open for a moment): try a few times before giving up. #>
+    for ($i = 0; $i -lt 8; $i++) {
+        try { [Windows.Clipboard]::SetDataObject($Text, $true); return $true }
+        catch { Start-Sleep -Milliseconds 80 }
+    }
+    return $false
 }
 
 function Get-WebAddress {
@@ -2796,7 +2827,7 @@ function Show-WebWindow {
             $copy.ToolTip = 'Copy the address'
             [Windows.Controls.DockPanel]::SetDock($open, 'Right'); [Windows.Controls.DockPanel]::SetDock($copy, 'Right')
             $open.Add_Click({ Start-Process $this.Tag })
-            $copy.Add_Click({ try { [Windows.Clipboard]::SetText($this.Tag); & $say "Copied $($this.Tag)." } catch { & $say 'The address couldn''t be copied: try again.' 'Bad' } })
+            $copy.Add_Click({ if (Set-ClipboardText $this.Tag) { & $say "Copied $($this.Tag)." } else { & $say 'The address couldn''t be copied (another program is holding the clipboard): try again.' 'Bad' } })
             $tb = New-Object Windows.Controls.TextBlock
             $tb.Text = $a; $tb.VerticalAlignment = 'Center'; $tb.FontSize = if ($first) { 17 } else { 14 }
             if ($first) { $tb.FontWeight = 'SemiBold'; $tb.Foreground = Get-Brush 'Accent' } else { $tb.Foreground = Get-Brush 'Ink'; $tb.ToolTip = 'By this PC''s name: works on most computers, but not on every phone or TV' }
@@ -2807,29 +2838,45 @@ function Show-WebWindow {
         $v = [string]$script:Web.LastVisit
         $f.WbVisit.Text = if ($on -and $v) {
             $p = $v -split '\|'; $when = [datetime]::Parse($p[1], $script:Inv)
-            "Last opened by $($p[0]) at $($when.ToString('HH:mm'))$(if ($when.Date -ne (Get-Date).Date) { ' on ' + $when.ToString('d MMM') })."
+            "Last opened by $(if (Test-ThisPcAddress $p[0]) { 'this PC' } else { 'another device (' + $p[0] + ')' }) at $($when.ToString('HH:mm'))$(if ($when.Date -ne (Get-Date).Date) { ' on ' + $when.ToString('d MMM') })."
         } elseif ($on) { 'Nobody has opened it yet.' } else { '' }
-        # The network and the firewall, in plain words.
+        # The network and the firewall, in plain words. Never a warning: whether a phone or TV gets in depends on firewalls
+        # the app can't see into (a Public network often works anyway), so it gives hints and says so once a device has opened it.
         $port = [int]$script:Settings.WebPort
-        try {
-            $prof = @(Get-NetConnectionProfile -ErrorAction Stop)
-            $pub = @($prof | Where-Object { $_.NetworkCategory -eq 'Public' })
-            if ($pub.Count) { $f.WbNetwork.Foreground = Get-Brush 'Warn'; $f.WbNetwork.Text = "Windows has your network ($($pub[0].Name)) set to Public, which keeps other devices out. If this is your home network, set it to Private: Settings > Network & internet > your connection > Private network." }
-            else { $f.WbNetwork.Foreground = Get-Brush 'Soft'; $f.WbNetwork.Text = 'Check the other device is on the same Wi-Fi or network as this PC, and type the whole address, with the :' + $port + ' at the end.' }
-        } catch { $f.WbNetwork.Foreground = Get-Brush 'Soft'; $f.WbNetwork.Text = "Check the other device is on the same Wi-Fi or network as this PC, and type the whole address, with the :$port at the end." }
-        $other = @(Get-OtherFirewall)
         $f.WbAddRule.Visibility = 'Collapsed'
-        if ($other.Count) {
+        $f.WbFirewall.Text = ''
+        $seen = ''
+        if ($v) { $ip = ($v -split '\|')[0]; if (-not (Test-ThisPcAddress $ip)) { $seen = $ip } }
+        $other = @(Get-OtherFirewall)
+        $neutral = "Type the address on your phone, tablet or TV (on the same Wi-Fi or network as this PC), with the :$port at the end. If it doesn't load, your firewall may be blocking port ${port}: Help says what to do."
+        if ($on -and $seen) {
+            $f.WbNetwork.Foreground = Get-Brush 'Good'
+            $f.WbNetwork.Text = "Another device ($seen) has opened the page, so devices on your network can reach it."
+        } elseif ($other.Count) {
             $names = $other -join ', '
-            $f.WbFirewall.Foreground = Get-Brush 'Warn'
-            $f.WbFirewall.Text = "This PC's firewall is $names, not Windows' own. If other devices can't open the page, $names has to let them in: add a rule in it that allows incoming TCP on port $port from your local network. Windows can't do that for you, and a Windows firewall rule makes no difference." +
-                $(if ($names -match 'ESET') { " In ESET: press F5 for Advanced setup, then Network access protection > Firewall > Rules > Edit > Add." } else { '' })
-        } elseif (Test-FirewallRule $port) {
-            $f.WbFirewall.Foreground = Get-Brush 'Good'; $f.WbFirewall.Text = "Firewall: a Windows firewall rule lets devices on your home network in on port $port."
-        } else {
+            $f.WbNetwork.Foreground = Get-Brush 'Soft'; $f.WbNetwork.Text = $neutral
             $f.WbFirewall.Foreground = Get-Brush 'Soft'
-            $f.WbFirewall.Text = "Firewall: Windows may ask the first time the page is turned on (tick Private networks and Allow). If devices still can't open it, let them through with the button below (Windows asks for permission once)."
-            $f.WbAddRule.Visibility = 'Visible'
+            $f.WbFirewall.Text = "This PC's firewall is $names. If the page doesn't load on another device, add a rule in $names that allows incoming TCP on port $port from your local network." +
+                $(if ($names -match 'ESET') { ' In ESET: press F5 for Advanced setup, then Network access protection > Firewall > Rules > Edit > Add.' } else { '' })
+        } else {
+            $hasRule = Test-FirewallRule $port
+            $pub = @()
+            try { $pub = @(Get-NetConnectionProfile -ErrorAction Stop | Where-Object { $_.NetworkCategory -eq 'Public' }) } catch { Write-AppLog "Couldn't read the network profile: $($_.Exception.Message)" }
+            $pubOn = $false
+            try { $pubOn = [bool]((Get-NetFirewallProfile -Name Public -ErrorAction Stop).Enabled -eq 'True') } catch { $pubOn = $false }
+            if ($pub.Count -and $pubOn -and -not $hasRule) {
+                $f.WbNetwork.Foreground = Get-Brush 'Soft'
+                $f.WbNetwork.Text = $neutral + " Windows has this network set to Public: if the page doesn't load and this is your home network, setting it to Private can help (Settings > Network & internet > your connection > Private network)."
+            } else {
+                $f.WbNetwork.Foreground = Get-Brush 'Soft'; $f.WbNetwork.Text = $neutral
+            }
+            if ($hasRule) {
+                $f.WbFirewall.Foreground = Get-Brush 'Good'; $f.WbFirewall.Text = "Firewall: a Windows firewall rule lets devices on your home network in on port $port."
+            } else {
+                $f.WbFirewall.Foreground = Get-Brush 'Soft'
+                $f.WbFirewall.Text = "Firewall: Windows may ask the first time the page is turned on (tick Private networks and Allow). If devices still can't open it, let them through with the button below (Windows asks for permission once)."
+                $f.WbAddRule.Visibility = 'Visible'
+            }
         }
     }
     & $paint

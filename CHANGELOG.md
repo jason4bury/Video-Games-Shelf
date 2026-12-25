@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add ticked consoles, Add from list, Add your own, Got it: move to the shelf, Import from CSV and Copy my shelf to a folder.
+
 ## [1.00] - 2026-12-18
 First release.
 

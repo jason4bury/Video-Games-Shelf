@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Video Games Shelf v<version>".
 $script:AppName     = 'Video Games Shelf'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for cataloguing the video games you own across your consoles, with covers, a wish list and a read-only web page of your shelf'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Video-Games-Shelf'
@@ -835,7 +835,7 @@ WHAT IT DOES
 Video Games Shelf keeps a list of the video games you own, shown as a shelf of covers with a tab for each of your consoles. For every game you can keep its format, how far you've got, when and where you bought it, what you paid, its condition, the hours you've played, a star rating, the edition and notes. There's a wish list for games you want, a note of who has borrowed a game, CSV export and import, and a web page of your shelf that phones, tablets and TVs at home can open. Nothing is sent anywhere.
 
 YOUR CONSOLES
-The first time, click Pick your consoles and tick the ones you own (PS5, Switch, Mega Drive and so on), or type the name of one that isn't on the list and click Add. Consoles (at the bottom) adds more later, renames them, moves them along the tab row (Move left and Move right) and removes them. A console with games on it can't be removed until its games are moved to another console or deleted, so nothing is lost by accident.
+The first time, click Pick your consoles and tick the ones you own (PS5, Switch, Mega Drive and so on), or type the name of one that isn't on the list and click Add, then click Add ticked consoles. Consoles (at the bottom) adds more later, renames them, moves them along the tab row (Move left and Move right) and removes them: Add from list ticks more from the starter list, and Add your own lets you type the name of one. A console with games on it can't be removed until its games are moved to another console or deleted, so nothing is lost by accident.
 
 ADDING A GAME
 Click Add game (or press Ctrl+N). Type the title, pick the console, the format (Disc, Digital, Cartridge or Download code) and how far you've got (Not started, Playing, Finished, 100% / Platinum or Gave up). Everything else is up to you: the date you bought it, the price you paid, where you bought it, its condition (Sealed, Boxed like new, Boxed or Loose), hours played, a rating from one to five stars, the edition (such as Collector's edition) and notes. Every box has a Clear button beside it. Dates can be typed as 18/12/2026, 18 Dec 2026 or 2026-12-18; Today fills in today's date. Save and add another keeps the window open for the next game, with the same console and format.
@@ -853,13 +853,13 @@ LENDING
 Lend asks who has borrowed the game and when (today unless you change it). The game's cover then says who has it, and the details say since when. Got it back clears it. Show: Lent out lists every game that's out.
 
 WISH LIST
-The Wish list tab is for games you want, with the console, the most you'd pay and notes. Add to wish list adds one. When you get it, pick it and click Got it: the Add game window opens with its title, console and notes filled in, and when you save it, it moves from the wish list onto the shelf.
+The Wish list tab is for games you want, with the console, the most you'd pay and notes. Add to wish list adds one. When you get it, pick it and click Got it: the Add game window opens with its title, console and notes filled in, and when you save it, it moves from the wish list onto the shelf. Right-clicking a wish list game and picking Got it: move to the shelf does the same.
 
 STATUS BAR
 The line at the bottom says how many games you have and on how many consoles, how many are on your wish list and how much you've spent on them all (the prices you've typed in).
 
 EXPORT AND IMPORT
-Export saves a CSV file that Excel, LibreOffice or Google Sheets can open: the whole shelf, or just the tab you're on. On the Wish list tab it saves the wish list. Import reads a CSV file of games: it matches the file's columns to the app's own (Title, Console, Format and so on) by their names, and you can change any match before importing. Pick whether the games go on the shelf or the wish list. Games already there (the same title on the same console) are skipped unless you untick the box, and consoles that aren't on your list yet are added. A good way to see the layout it expects is to export a few games first. Statuses, formats, conditions, prices (with or without the pound sign), dates and ratings (1 to 5, or stars) are understood in the usual spellings.
+Export saves a CSV file that Excel, LibreOffice or Google Sheets can open: the whole shelf, or just the tab you're on. On the Wish list tab it saves the wish list. Import reads a CSV file of games: it matches the file's columns to the app's own (Title, Console, Format and so on) by their names, and you can change any match before importing. Pick whether the games go on the shelf or the wish list. Games already there (the same title on the same console) are skipped unless you untick the box, and consoles that aren't on your list yet are added. A good way to see the layout it expects is to export a few games first. While the shelf is empty, Import from CSV in the middle of it does the same. Statuses, formats, conditions, prices (with or without the pound sign), dates and ratings (1 to 5, or stars) are understood in the usual spellings.
 
 THE WEB PAGE
 Web page (at the top) turns on a page of your shelf that any phone, tablet, computer or smart TV on your home network can open in its web browser, at the address it shows (such as http://192.168.1.20:8190). Copy copies the address and Open opens it on this PC. The page has the same console tabs, a search box and the covers; tap a game to see its details. It can only be read: nothing can be changed from it. It only answers devices on your home network, and it keeps itself up to date while the app is open. Prices and the total spent aren't shown unless you tick Show prices on the web page in Settings. The page uses the device's own light or dark look. It's on only while the app is open; tick Turn on the web page when the app starts (in Settings or the Web page window) to have it on every time.
@@ -874,7 +874,7 @@ KEYBOARD
 Ctrl+N: add a game (on the Wish list tab, add to the wish list). Ctrl+F: the search box. Esc in the search box: clear it. Enter or double-click: edit the game you've picked. Delete: delete it (after asking). F1: this Help.
 
 SETTINGS
-Settings has the look (Light, Dark or the same as Windows, used from the next start), the web page's port (8190 to start with; any free number from 1024 to 65535), whether the web page turns on when the app starts, and whether it shows prices. Settings also copies your shelf to a folder you pick (a USB stick or a network drive, say) and brings a copy back in, and opens the folder where your data is kept. Settings stays open after Save; Close shuts it.
+Settings has the look (Light, Dark or the same as Windows, used from the next start), the web page's port (8190 to start with; any free number from 1024 to 65535), whether the web page turns on when the app starts, and whether it shows prices. Settings also copies your shelf to a folder you pick (a USB stick or a network drive, say) with Copy my shelf to a folder, and brings a copy back in with Bring in a copy, and opens the folder where your data is kept. Settings stays open after Save; Close shuts it.
 
 YOUR DATA AND BACKUPS
 Everything is kept on this PC in %APPDATA%\Video Games Shelf: shelf.json (your games, consoles and wish list), the Covers folder and settings.json. Each time the app starts, it keeps a backup copy of your shelf in the Backups folder, and the five newest are kept. To go back to one, close the app, copy the backup over shelf.json and start the app again (or use Bring in a copy in Settings for a copy you made to a folder). About shows the full path.

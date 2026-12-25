@@ -6,7 +6,7 @@
 
 Keep track of the video games you own, the ones you want and who has borrowed them.
 
-![Version](https://img.shields.io/badge/version-v1.00-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Video-Games-Shelf)
+![Version](https://img.shields.io/badge/version-v1.01-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Video-Games-Shelf)
 
 ## ✨ Features
 
@@ -46,7 +46,7 @@ Video Games Shelf is a PowerShell/WPF app for Windows. It shows the games you ow
 
 ## 📦 Installation
 
-1. Download `Video-Games-Shelf-v1.00.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Video-Games-Shelf-v1.01.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Video Games Shelf.cmd** in the unzipped folder. It makes a **Video Games Shelf** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed (the firewall is only changed if you click **Let devices through the Windows firewall**, and Windows asks you first). The shortcut runs the script with PowerShell's execution policy bypassed for that run only.

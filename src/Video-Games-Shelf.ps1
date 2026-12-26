@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Video Games Shelf v<version>".
 $script:AppName     = 'Video Games Shelf'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for cataloguing the video games you own across your consoles, with covers, a wish list and a read-only web page of your shelf'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Video-Games-Shelf'
@@ -361,7 +361,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no theme setting in the registry: use the light look
         }
     }
 }
@@ -1007,7 +1007,7 @@ function Backup-Shelf {
     if (-not (Test-Path -LiteralPath $script:ShelfPath)) { return }
     try {
         # A damaged file isn't backed up, so it can't push a good backup out.
-        try { [void](Get-Content -LiteralPath $script:ShelfPath -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { return }
+        try { [void](Get-Content -LiteralPath $script:ShelfPath -Raw -Encoding UTF8 | ConvertFrom-Json) } catch { return }  # damaged: not backed up (see above)
         $old = @(Get-ChildItem -LiteralPath $script:BackupsDir -Filter 'shelf-*.json' -File | Sort-Object Name -Descending)
         $same = $false
         if ($old.Count) {
@@ -1945,7 +1945,7 @@ function Get-OtherFirewall {
 function Get-FirewallRuleName([int]$Port) { return "Video Games Shelf web page (port $Port)" }
 
 function Test-FirewallRule([int]$Port) {
-    try { return [bool](Get-NetFirewallRule -DisplayName (Get-FirewallRuleName $Port) -ErrorAction Stop | Where-Object { $_.Enabled -eq 'True' }) } catch { return $false }
+    try { return [bool](Get-NetFirewallRule -DisplayName (Get-FirewallRuleName $Port) -ErrorAction Stop | Where-Object { $_.Enabled -eq 'True' }) } catch { return $false }  # no firewall cmdlets or no rule: treated as no rule
 }
 
 function Add-FirewallRule([int]$Port) {
@@ -2863,7 +2863,7 @@ function Show-WebWindow {
             $pub = @()
             try { $pub = @(Get-NetConnectionProfile -ErrorAction Stop | Where-Object { $_.NetworkCategory -eq 'Public' }) } catch { Write-AppLog "Couldn't read the network profile: $($_.Exception.Message)" }
             $pubOn = $false
-            try { $pubOn = [bool]((Get-NetFirewallProfile -Name Public -ErrorAction Stop).Enabled -eq 'True') } catch { $pubOn = $false }
+            try { $pubOn = [bool]((Get-NetFirewallProfile -Name Public -ErrorAction Stop).Enabled -eq 'True') } catch { $pubOn = $false }  # can't tell: treated as off
             if ($pub.Count -and $pubOn -and -not $hasRule) {
                 $f.WbNetwork.Foreground = Get-Brush 'Soft'
                 $f.WbNetwork.Text = $neutral + " Windows has this network set to Public: if the page doesn't load and this is your home network, setting it to Private can help (Settings > Network & internet > your connection > Private network)."

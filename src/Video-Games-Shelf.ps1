@@ -1447,7 +1447,7 @@ namespace VideoGamesShelf
         public void Stop()
         {
             running = false;
-            try { if (listener != null) listener.Stop(); } catch { }
+            try { if (listener != null) listener.Stop(); } catch { }  // best effort: the listener may already be closed
             listener = null;
         }
 
@@ -1585,7 +1585,7 @@ namespace VideoGamesShelf
                     }
                     SendText(s, 404, "Not found");
                 }
-                catch { }
+                catch { }  // a device that drops the connection or times out just asks again
             }
         }
 

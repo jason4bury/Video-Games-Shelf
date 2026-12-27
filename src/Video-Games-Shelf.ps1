@@ -29,7 +29,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Video Games Shelf v<version>".
 $script:AppName     = 'Video Games Shelf'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for cataloguing the video games you own across your consoles, with covers, a wish list and a read-only web page of your shelf'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Video-Games-Shelf'
@@ -831,93 +831,153 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Video Games Shelf keeps a list of the video games you own, shown as a shelf of covers with a tab for each of your consoles. For every game you can keep its format, how far you've got, when and where you bought it, what you paid, its condition, the hours you've played, a star rating, the edition and notes. There's a wish list for games you want, a note of who has borrowed a game, CSV export and import, and a web page of your shelf that phones, tablets and TVs at home can open. Nothing is sent anywhere.
-
-YOUR CONSOLES
-The first time, click Pick your consoles and tick the ones you own (PS5, Switch, Mega Drive and so on), or type the name of one that isn't on the list and click Add, then click Add ticked consoles. Consoles (at the bottom) adds more later, renames them, moves them along the tab row (Move left and Move right) and removes them: Add from list ticks more from the starter list, and Add your own lets you type the name of one. A console with games on it can't be removed until its games are moved to another console or deleted, so nothing is lost by accident.
-
-ADDING A GAME
-Click Add game (or press Ctrl+N). Type the title, pick the console, the format (Disc, Digital, Cartridge or Download code) and how far you've got (Not started, Playing, Finished, 100% / Platinum or Gave up). Everything else is up to you: the date you bought it, the price you paid, where you bought it, its condition (Sealed, Boxed like new, Boxed or Loose), hours played, a rating from one to five stars, the edition (such as Collector's edition) and notes. Every box has a Clear button beside it. Dates can be typed as 18/12/2026, 18 Dec 2026 or 2026-12-18; Today fills in today's date. Save and add another keeps the window open for the next game, with the same console and format.
-
-COVERS
+## Your consoles
+The first time, click Pick your consoles and tick the ones you own (PS5, Switch, Mega Drive and so on), or type the name of one that isn't on the list and click Add, then click Add ticked consoles.
+- Consoles (at the bottom) adds more later, renames them, moves them along the tab row (Move left and Move right) and removes them: Add from list ticks more from the starter list, and Add your own lets you type the name of one.
+- A console with games on it can't be removed until its games are moved to another console or deleted, so nothing is lost by accident.
+## Adding a game
+Click Add game (or press Ctrl+N). Type the title, pick the console, the format (Disc, Digital, Cartridge or Download code) and how far you've got (Not started, Playing, Finished, 100% / Platinum or Gave up).
+- Everything else is up to you: the date you bought it, the price you paid, where you bought it, its condition (Sealed, Boxed like new, Boxed or Loose), hours played, a rating from one to five stars, the edition (such as Collector's edition) and notes. Every box has a Clear button beside it.
+- Dates can be typed as 18/12/2026, 18 Dec 2026 or 2026-12-18; Today fills in today's date.
+- Save and add another keeps the window open for the next game, with the same console and format.
+## Covers
 A game's cover is a picture you choose: Browse for a picture file, drag one onto the cover box from File Explorer or a web browser, or copy a picture and click Paste. You can also drag a picture straight onto the cover in the details on the right. The picture is copied (made smaller if it's big) into the app's own Covers folder, so the original file can be moved or deleted. Remove takes the cover away. Games with no cover get a gold one with their title on it.
 
-THE SHELF
-All shows every game; each console's tab shows that console's games, and the number in brackets is how many. Type in the search box to find a game by its title, edition, where you bought it, who has it or its notes; Clear (or Esc) empties it. Sort puts the games in order of title, console, date bought (newest first), rating (best first), how far you've got, or when you added them. Show picks one status (or games that are lent out) and the format box picks one format. Click a game to see its details on the right; double-click it (or press Enter) to edit it.
-
-DETAILS
+=== The shelf
+## The shelf
+- All shows every game; each console's tab shows that console's games, and the number in brackets is how many.
+- Type in the search box to find a game by its title, edition, where you bought it, who has it or its notes; Clear (or Esc) empties it.
+- Sort puts the games in order of title, console, date bought (newest first), rating (best first), how far you've got, or when you added them.
+- Show picks one status (or games that are lent out) and the format box picks one format.
+- Click a game to see its details on the right; double-click it (or press Enter) to edit it.
+## Details
 The details show everything you've kept about a game. Edit changes it, Delete takes it off the shelf (after asking), and Lend notes who has borrowed it. Right-click a game on the shelf for the same choices. The Delete key deletes the game you've picked, after asking.
-
-LENDING
+## Lending
 Lend asks who has borrowed the game and when (today unless you change it). The game's cover then says who has it, and the details say since when. Got it back clears it. Show: Lent out lists every game that's out.
-
-WISH LIST
+## Wish list
 The Wish list tab is for games you want, with the console, the most you'd pay and notes. Add to wish list adds one. When you get it, pick it and click Got it: the Add game window opens with its title, console and notes filled in, and when you save it, it moves from the wish list onto the shelf. Right-clicking a wish list game and picking Got it: move to the shelf does the same.
-
-STATUS BAR
+## Status bar
 The line at the bottom says how many games you have and on how many consoles, how many are on your wish list and how much you've spent on them all (the prices you've typed in).
 
-EXPORT AND IMPORT
-Export saves a CSV file that Excel, LibreOffice or Google Sheets can open: the whole shelf, or just the tab you're on. On the Wish list tab it saves the wish list. Import reads a CSV file of games: it matches the file's columns to the app's own (Title, Console, Format and so on) by their names, and you can change any match before importing. Pick whether the games go on the shelf or the wish list. Games already there (the same title on the same console) are skipped unless you untick the box, and consoles that aren't on your list yet are added. A good way to see the layout it expects is to export a few games first. While the shelf is empty, Import from CSV in the middle of it does the same. Statuses, formats, conditions, prices (with or without the pound sign), dates and ratings (1 to 5, or stars) are understood in the usual spellings.
-
-THE WEB PAGE
-Web page (at the top) turns on a page of your shelf that any phone, tablet, computer or smart TV on your home network can open in its web browser, at the address it shows (such as http://192.168.1.20:8190). Copy copies the address and Open opens it on this PC. The page has the same console tabs, a search box and the covers; tap a game to see its details. It can only be read: nothing can be changed from it. It only answers devices on your home network, and it keeps itself up to date while the app is open. Prices and the total spent aren't shown unless you tick Show prices on the web page in Settings. The page uses the device's own light or dark look. It's on only while the app is open; tick Turn on the web page when the app starts (in Settings or the Web page window) to have it on every time.
-
-IF OTHER DEVICES CAN'T OPEN THE PAGE
-First check the device is on the same Wi-Fi or network as this PC, and that you typed the whole address, including the :8190 at the end. Then it's usually the firewall. The first time the page is turned on, Windows may ask whether to let PowerShell use the network: tick Private networks and click Allow. If Windows' own firewall is in charge, the Web page window can add a rule for the port (Windows asks for permission once). If another security program runs the firewall instead (ESET, Norton, Bitdefender, Kaspersky and others), the Windows rule does nothing: add a rule in that program that allows incoming TCP on the web page's port, ideally only from your local network. In ESET: press F5 for Advanced setup, then Network access protection > Firewall > Rules > Edit > Add. The Web page window says which firewall this PC uses. When Windows' own firewall is in charge, it also keeps other devices out while the network is set to Public: set your home network to Private in Settings > Network & internet. A Public network often works anyway (it depends on the firewall), so the Web page window only gives this as a hint, and once a phone, tablet or TV has opened the page it says so. Visits from this PC itself (Open, or a browser here) are shown as this PC.
-
-SAVE AS WEB PAGE
+=== Web page
+## The web page
+Web page (at the top) turns on a page of your shelf that any phone, tablet, computer or smart TV on your home network can open in its web browser, at the address it shows (such as http://192.168.1.20:8190). Copy copies the address and Open opens it on this PC.
+- The page has the same console tabs, a search box and the covers; tap a game to see its details.
+- It can only be read: nothing can be changed from it. It only answers devices on your home network, and it keeps itself up to date while the app is open.
+- Prices and the total spent aren't shown unless you tick Show prices on the web page in Settings.
+- The page uses the device's own light or dark look.
+- It's on only while the app is open; tick Turn on the web page when the app starts (in Settings or the Web page window) to have it on every time.
+## If other devices can't open the page
+First check the device is on the same Wi-Fi or network as this PC, and that you typed the whole address, including the :8190 at the end. Then it's usually the firewall.
+- The first time the page is turned on, Windows may ask whether to let PowerShell use the network: tick Private networks and click Allow.
+- If Windows' own firewall is in charge, the Web page window can add a rule for the port (Windows asks for permission once).
+- If another security program runs the firewall instead (ESET, Norton, Bitdefender, Kaspersky and others), the Windows rule does nothing: add a rule in that program that allows incoming TCP on the web page's port, ideally only from your local network. In ESET: press F5 for Advanced setup, then Network access protection > Firewall > Rules > Edit > Add. The Web page window says which firewall this PC uses.
+- When Windows' own firewall is in charge, it also keeps other devices out while the network is set to Public: set your home network to Private in Settings > Network & internet. A Public network often works anyway (it depends on the firewall), so the Web page window only gives this as a hint, and once a phone, tablet or TV has opened the page it says so.
+Visits from this PC itself (Open, or a browser here) are shown as this PC.
+## Save as web page
 Save as web page writes your whole shelf, with its covers, into one .html file. Open it in any web browser, copy it to a phone or USB stick, or email it: it works without the app and without the internet. It's a snapshot: save it again after you change things. Prices are left out unless Show prices on the web page is ticked.
 
-KEYBOARD
-Ctrl+N: add a game (on the Wish list tab, add to the wish list). Ctrl+F: the search box. Esc in the search box: clear it. Enter or double-click: edit the game you've picked. Delete: delete it (after asking). F1: this Help.
-
-SETTINGS
-Settings has the look (Light, Dark or the same as Windows, used from the next start), the web page's port (8190 to start with; any free number from 1024 to 65535), whether the web page turns on when the app starts, and whether it shows prices. Settings also copies your shelf to a folder you pick (a USB stick or a network drive, say) with Copy my shelf to a folder, and brings a copy back in with Bring in a copy, and opens the folder where your data is kept. Settings stays open after Save; Close shuts it.
-
-YOUR DATA AND BACKUPS
+=== More
+## Export and import
+Export saves a CSV file that Excel, LibreOffice or Google Sheets can open: the whole shelf, or just the tab you're on. On the Wish list tab it saves the wish list.
+Import reads a CSV file of games: it matches the file's columns to the app's own (Title, Console, Format and so on) by their names, and you can change any match before importing.
+- Pick whether the games go on the shelf or the wish list.
+- Games already there (the same title on the same console) are skipped unless you untick the box, and consoles that aren't on your list yet are added.
+- A good way to see the layout it expects is to export a few games first. While the shelf is empty, Import from CSV in the middle of it does the same.
+- Statuses, formats, conditions, prices (with or without the pound sign), dates and ratings (1 to 5, or stars) are understood in the usual spellings.
+## Keyboard
+- Ctrl+N: add a game (on the Wish list tab, add to the wish list).
+- Ctrl+F: the search box. Esc in the search box: clear it.
+- Enter or double-click: edit the game you've picked.
+- Delete: delete it (after asking).
+- F1: this Help.
+## Settings
+- The look (Light, Dark or the same as Windows, used from the next start).
+- The web page's port (8190 to start with; any free number from 1024 to 65535), whether the web page turns on when the app starts, and whether it shows prices.
+- Copy my shelf to a folder copies your shelf to a folder you pick (a USB stick or a network drive, say), and Bring in a copy brings a copy back in.
+- It also opens the folder where your data is kept.
+Settings stays open after Save; Close shuts it.
+## Your data and backups
 Everything is kept on this PC in %APPDATA%\Video Games Shelf: shelf.json (your games, consoles and wish list), the Covers folder and settings.json. Each time the app starts, it keeps a backup copy of your shelf in the Backups folder, and the five newest are kept. To go back to one, close the app, copy the backup over shelf.json and start the app again (or use Bring in a copy in Settings for a copy you made to a folder). About shows the full path.
 '@
 
 function Show-Help {
-    <# Help, scrolled to a section if one is named (its heading, such as 'THE WEB PAGE'). #>
-    param([string]$Section)
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="780" Height="760" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $owner = if ($script:Window -and $script:Window.IsVisible) { $script:Window } else { $null }
-    $w = New-XamlWindow $x $owner
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $hostPanel = $w.FindName('HelpHost'); $scroll = $w.FindName('HelpScroll')
-    $sections = @{}
-    $tb = $null
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        $isHead = $line -cmatch '^[A-Z][A-Z0-9 ,:?'']+$'
-        if ($isHead -or -not $tb) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
             $tb = New-Object Windows.Controls.TextBlock
-            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 21
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
             [void]$hostPanel.Children.Add($tb)
-            if ($isHead) { $sections[$line] = $tb; $tb.Margin = '0,6,0,0' }
-        } elseif ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($isHead) { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        }
+        $st.Scroll.ScrollToTop()
     }
-    if ($Section -and $sections[$Section]) {
-        $target = $sections[$Section]
-        $w.Add_ContentRendered({ $scroll.ScrollToVerticalOffset($target.TranslatePoint((New-Object Windows.Point 0, 0), $hostPanel).Y) }.GetNewClosure())
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
     }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
@@ -2902,7 +2962,7 @@ function Show-WebWindow {
                 & $paint
             }
         })
-    $f.WbHelp.Add_Click({ Show-Help 'IF OTHER DEVICES CAN''T OPEN THE PAGE' })
+    $f.WbHelp.Add_Click({ Show-Help 'Web page' })
     $f.WbClose.Add_Click({ $w.Close() })
     [void]$w.ShowDialog()
 }

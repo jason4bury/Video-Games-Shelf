@@ -1,10 +1,15 @@
-﻿# Changelog
+# Changelog
 
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
 `<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
 
 ## [Unreleased]
+
+## [1.03] - 2026-12-27
+
+### Changed
+- **Help** has a new look, like Download Queue Board's: buttons along the top for each topic (Getting started, The shelf, Web page and More), a big title for the page, headings in the app's colour, and lists with bullets and numbers so the steps are easier to follow. The wording is the same, just grouped into pages.
 
 ## [1.02] - 2026-12-26
 

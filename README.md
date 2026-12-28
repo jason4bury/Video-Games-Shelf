@@ -46,7 +46,7 @@ Video Games Shelf is a PowerShell/WPF app for Windows. It shows the games you ow
 
 ## 📦 Installation
 
-1. Download `Video-Games-Shelf-v1.02.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Video-Games-Shelf-v1.03.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Video Games Shelf.cmd** in the unzipped folder. It makes a **Video Games Shelf** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed (the firewall is only changed if you click **Let devices through the Windows firewall**, and Windows asks you first). The shortcut runs the script with PowerShell's execution policy bypassed for that run only.
